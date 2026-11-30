@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reference Guide — HemaLens CBC System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="navbar no-print">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="HemaLens Home">
+        <div class="brand-mark" aria-hidden="true">H</div>
+        <span class="brand-name">HemaLens</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="enter.html" class="nav-link">Enter Report</a>
+        <a href="analysis.html" class="nav-link">Analysis &amp; Charts</a>
+        <a href="report.html" class="nav-link">Print Report</a>
+        <a href="reference.html" class="nav-link active" aria-current="page">Reference Guide</a>
+      </nav>
+
+      <a href="enter.html" class="btn btn-primary btn-sm nav-cta">New Analysis &rarr;</a>
+    </div>
+  </header>
+
+  <main class="container" id="main-content">
+    <div class="page-header">
+      <div>
+        <h1>Reference Intervals &amp; Methodology</h1>
+        <p>Standard hematology reference ranges, critical thresholds, and system formulas.</p>
+      </div>
+      <div class="preset-strip" id="group-filter" role="toolbar" aria-label="Demographic Group Filter">
+        <button type="button" class="preset-btn active" data-group="male">Adult Male</button>
+        <button type="button" class="preset-btn" data-group="female">Adult Female</button>
+        <button type="button" class="preset-btn" data-group="pediatric">Pediatric</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h3>Demographic Reference Intervals</h3>
+          <span class="muted">Select a demographic group above or search parameters below</span>
+        </div>
+        <div class="search-box-wrap">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input type="search" id="param-search" placeholder="Search parameter or code..." aria-label="Search parameters" />
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>Panel</th>
+              <th>Parameter</th>
+              <th>Unit</th>
+              <th class="num">Normal Min</th>
+              <th class="num">Normal Max</th>
+              <th class="num">Critical Low</th>
+              <th class="num">Critical High</th>
+            </tr>
+          </thead>
+          <tbody id="atlas-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>Core Biomedical Engineering Analysis Equations</h3>
+        <span class="muted">Mathematical logic powering the automated interpretation</span>
+      </div>
+      <div class="formula-grid">
+        <div class="formula-card">
+          <strong>1. Normalized Range Mapping</strong>
+          <p class="muted">Places every parameter on a unified 0.0–1.0 physiological normal scale regardless of units.</p>
+          <code>normPos = (observed - min) / (max - min)</code>
+        </div>
+        <div class="formula-card">
+          <strong>2. Percentage Deviation</strong>
+          <p class="muted">Quantifies how far an abnormal value diverges beyond the upper or lower demographic interval.</p>
+          <code>dev = ((observed - bound) / bound) * 100%</code>
+        </div>
+        <div class="formula-card">
+          <strong>3. Anemia Morphologic Classification</strong>
+          <p class="muted">Correlates Hemoglobin, MCV, MCH, and RDW to classify red blood cell disorders.</p>
+          <code>IF Hb &lt; min AND MCV &lt; 80 fL &rarr; Microcytic Hypochromic</code>
+        </div>
+        <div class="formula-card">
+          <strong>4. WBC Differential Sum Validation</strong>
+          <p class="muted">Validates relative proportions across neutrophil, lymphocyte, monocyte, eosinophil, and basophil counts.</p>
+          <code>diffSum = Neut + Lymph + Mono + Eos + Baso (~100%)</code>
+        </div>
+        <div class="formula-card">
+          <strong>5. Hemostasis Risk Evaluation</strong>
+          <p class="muted">Assesses primary bleeding risk against critical threshold of 50 ×10³/µL.</p>
+          <code>IF PLT &lt; 50 ×10³/µL &rarr; Critical Thrombocytopenia Alert</code>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="engine.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const btns = document.querySelectorAll("[data-group]");
+      const tbody = document.getElementById("atlas-tbody");
+      const searchInput = document.getElementById("param-search");
+      let activeGroup = "male";
+
+      function renderAtlas() {
+        const query = searchInput.value.toLowerCase().trim();
+        const filtered = CBC_PARAMETERS.filter((p) => {
+          if (!query) return true;
+          return (
+            p.name.toLowerCase().includes(query) ||
+            p.short.toLowerCase().includes(query) ||
+            p.panel.toLowerCase().includes(query) ||
+            p.unit.toLowerCase().includes(query)
+          );
+        });
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding: 20px; color: var(--quiet);">No parameters matching "${query}".</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map((p) => {
+          const r = p.ranges[activeGroup];
+          return `
+            <tr>
+              <td><span class="param-tag">${p.panel}</span></td>
+              <td><strong>${p.name}</strong> <span class="muted">(${p.short})</span></td>
+              <td>${p.unit}</td>
+              <td class="num">${r.min}</td>
+              <td class="num">${r.max}</td>
+              <td class="num" style="color: var(--blue);">${r.critLow}</td>
+              <td class="num" style="color: var(--red);">${r.critHigh}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      btns.forEach((b) => b.addEventListener("click", () => {
+        btns.forEach((btn) => btn.classList.remove("active"));
+        b.classList.add("active");
+        activeGroup = b.dataset.group;
+        renderAtlas();
+        CBCEngine.showToast(`Switched reference table to: ${b.textContent}`);
+      }));
+
+      searchInput.addEventListener("input", renderAtlas);
+      renderAtlas();
+    })();
+  </script>
+</body>
+</html>

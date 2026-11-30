@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enter Report — HemaLens CBC System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="navbar no-print">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="HemaLens Home">
+        <div class="brand-mark" aria-hidden="true">H</div>
+        <span class="brand-name">HemaLens</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="enter.html" class="nav-link active" aria-current="page">Enter Report</a>
+        <a href="analysis.html" class="nav-link">Analysis &amp; Charts</a>
+        <a href="report.html" class="nav-link">Print Report</a>
+        <a href="reference.html" class="nav-link">Reference Guide</a>
+      </nav>
+
+      <a href="analysis.html" class="btn btn-secondary btn-sm nav-cta">View Analysis &rarr;</a>
+    </div>
+  </header>
+
+  <main class="container" id="main-content">
+    <div class="page-header">
+      <div>
+        <h1>Enter Patient &amp; CBC Parameters</h1>
+        <p>Load a sample clinical preset or type your lab values manually, then run the analysis.</p>
+      </div>
+      <div class="preset-strip" role="toolbar" aria-label="Clinical Presets">
+        <button type="button" class="preset-btn" data-preset="normal">Normal Adult</button>
+        <button type="button" class="preset-btn" data-preset="anemia">Microcytic Anemia</button>
+        <button type="button" class="preset-btn" data-preset="infection">Bacterial Infection</button>
+        <button type="button" class="preset-btn" data-preset="thrombocytopenia">Thrombocytopenia</button>
+        <button type="button" id="btn-clear" class="btn btn-secondary btn-sm">Clear</button>
+      </div>
+    </div>
+
+    <form id="cbc-form" novalidate>
+      <div class="card">
+        <div class="card-head">
+          <h2>1. Patient Information</h2>
+          <span class="muted">Reference intervals adjust automatically by group</span>
+        </div>
+        <div class="patient-grid">
+          <div class="field">
+            <label for="patient-name">Patient Full Name <span class="req">*</span></label>
+            <input type="text" id="patient-name" placeholder="e.g., Aarav Sharma" required />
+          </div>
+          <div class="field">
+            <label for="patient-age">Age (Years) <span class="req">*</span></label>
+            <input type="number" id="patient-age" min="0" max="120" placeholder="24" required />
+          </div>
+          <div class="field">
+            <label for="patient-sex">Reference Group <span class="req">*</span></label>
+            <select id="patient-sex" required>
+              <option value="male">Adult Male</option>
+              <option value="female">Adult Female</option>
+              <option value="pediatric">Pediatric (Child)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sample-id">Sample / Lab ID</label>
+            <input type="text" id="sample-id" placeholder="BME-2026-1042" />
+          </div>
+          <div class="field">
+            <label for="test-date">Report Date</label>
+            <input type="date" id="test-date" />
+          </div>
+          <div class="field">
+            <label for="ref-doctor">Referring Clinician</label>
+            <input type="text" id="ref-doctor" placeholder="Optional" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>2. Complete Blood Count (CBC) Values</h2>
+          <span class="muted">15 standard hematology parameters &bull; Live feedback enabled</span>
+        </div>
+
+        <div class="panel-section">
+          <div class="panel-title">Red Blood Cell (RBC) &amp; Erythrocyte Indices</div>
+          <div id="inputs-rbc" class="param-grid-matrix"></div>
+        </div>
+
+        <div class="panel-section">
+          <div class="panel-title-row">
+            <span class="panel-title">White Blood Cell (WBC) &amp; Differential</span>
+            <div class="diff-meter-wrap">
+              <div class="diff-meter" aria-hidden="true">
+                <div id="diff-meter-bar" class="diff-meter-bar" style="width: 0%; background: var(--quiet);"></div>
+              </div>
+              <span id="diff-sum-badge" class="diff-badge">Differential Sum: 0%</span>
+            </div>
+          </div>
+          <div id="inputs-wbc" class="param-grid-matrix"></div>
+        </div>
+
+        <div class="panel-section">
+          <div class="panel-title">Platelet (Thrombocyte) Panel</div>
+          <div id="inputs-plt" class="param-grid-matrix"></div>
+        </div>
+
+        <div id="form-alert" class="form-alert hidden" role="alert"></div>
+
+        <div class="submit-bar">
+          <button type="submit" class="btn btn-primary btn-lg">Analyze CBC Report &rarr;</button>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="engine.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const form = document.getElementById("cbc-form");
+      const sexSelect = document.getElementById("patient-sex");
+      const testDateInput = document.getElementById("test-date");
+      const formAlert = document.getElementById("form-alert");
+      const diffSumBadge = document.getElementById("diff-sum-badge");
+      const diffMeterBar = document.getElementById("diff-meter-bar");
+      const presetBtns = document.querySelectorAll("[data-preset]");
+      let activePreset = null;
+
+      function renderInputs() {
+        const containers = {
+          RBC: document.getElementById("inputs-rbc"),
+          WBC: document.getElementById("inputs-wbc"),
+          PLT: document.getElementById("inputs-plt")
+        };
+        Object.values(containers).forEach((el) => (el.innerHTML = ""));
+
+        CBC_PARAMETERS.forEach((param) => {
+          const row = document.createElement("div");
+          row.className = "param-row";
+          row.id = `row-${param.id}`;
+          row.innerHTML = `
+            <div class="param-meta">
+              <label for="param-${param.id}">${param.name}</label>
+              <span class="ref-hint" id="hint-${param.id}"></span>
+            </div>
+            <div class="param-input-wrap">
+              <input type="number" id="param-${param.id}" name="${param.id}" step="${param.step}" min="0" required />
+            </div>
+          `;
+          const input = row.querySelector("input");
+          input.addEventListener("input", () => {
+            evaluateSingleParamRow(param.id);
+            if (["neut", "lymph", "mono", "eos", "baso"].includes(param.id)) {
+              updateDiffSum();
+            }
+          });
+          containers[param.panel].appendChild(row);
+        });
+      }
+
+      function evaluateSingleParamRow(id) {
+        const param = CBC_PARAMETERS.find((p) => p.id === id);
+        if (!param) return;
+        const row = document.getElementById(`row-${id}`);
+        const hint = document.getElementById(`hint-${id}`);
+        const input = document.getElementById(`param-${id}`);
+        const val = parseFloat(input.value);
+        const sex = sexSelect.value;
+        const r = param.ranges[sex];
+
+        row.classList.remove("state-normal", "state-low", "state-high", "state-critical");
+
+        if (input.value === "" || Number.isNaN(val)) {
+          if (hint && r) hint.textContent = `Ref: ${r.min}–${r.max} ${param.unit}`;
+          return;
+        }
+
+        const evalResult = CBCEngine.analyzePayload({ sex }, { [id]: val }).resultsMap[id];
+        if (evalResult) {
+          if (evalResult.status.startsWith("critical")) {
+            row.classList.add("state-critical");
+          } else if (evalResult.status === "low") {
+            row.classList.add("state-low");
+          } else if (evalResult.status === "high") {
+            row.classList.add("state-high");
+          } else {
+            row.classList.add("state-normal");
+          }
+
+          if (hint && r) {
+            hint.textContent = `Ref: ${r.min}–${r.max} ${param.unit} • ${evalResult.statusIcon} ${evalResult.statusLabel}`;
+          }
+        }
+      }
+
+      function updateAllHints() {
+        CBC_PARAMETERS.forEach((param) => {
+          evaluateSingleParamRow(param.id);
+        });
+      }
+
+      function updateDiffSum() {
+        const ids = ["neut", "lymph", "mono", "eos", "baso"];
+        let sum = 0, hasAny = false;
+        ids.forEach((id) => {
+          const val = parseFloat(document.getElementById(`param-${id}`).value);
+          if (!Number.isNaN(val)) { sum += val; hasAny = true; }
+        });
+
+        diffSumBadge.textContent = `Differential Sum: ${sum.toFixed(1)}%`;
+        diffSumBadge.classList.remove("ok", "warn");
+
+        const pctWidth = Math.min(100, Math.max(0, sum));
+        diffMeterBar.style.width = `${pctWidth}%`;
+
+        if (!hasAny) {
+          diffMeterBar.style.background = "var(--quiet)";
+          return;
+        }
+
+        const isOk = Math.abs(sum - 100) <= 2;
+        diffSumBadge.classList.add(isOk ? "ok" : "warn");
+        diffMeterBar.style.background = isOk ? "var(--green)" : "var(--amber)";
+      }
+
+      function populateForm(patient, values, presetKey) {
+        activePreset = presetKey;
+        presetBtns.forEach((b) => b.classList.toggle("active", b.dataset.preset === presetKey));
+        document.getElementById("patient-name").value = patient.name || "";
+        document.getElementById("patient-age").value = patient.age ?? "";
+        document.getElementById("patient-sex").value = patient.sex || "male";
+        document.getElementById("sample-id").value = patient.sampleId || "";
+        testDateInput.value = patient.date || new Date().toISOString().slice(0, 10);
+        document.getElementById("ref-doctor").value = patient.doctor || "";
+
+        Object.entries(values || {}).forEach(([id, val]) => {
+          const el = document.getElementById(`param-${id}`);
+          if (el) el.value = val;
+        });
+
+        updateAllHints();
+        updateDiffSum();
+      }
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.preset;
+          const p = DEMO_PRESETS[key];
+          if (!p) return;
+          populateForm(p.patient, p.values, key);
+          CBCEngine.saveState(p.patient, p.values, key);
+          CBCEngine.showToast(`Loaded preset: ${p.label}`);
+          formAlert.classList.add("hidden");
+        });
+      });
+
+      document.getElementById("btn-clear").addEventListener("click", () => {
+        activePreset = null;
+        presetBtns.forEach((b) => b.classList.remove("active"));
+        form.reset();
+        testDateInput.value = new Date().toISOString().slice(0, 10);
+        updateAllHints();
+        updateDiffSum();
+        formAlert.classList.add("hidden");
+        CBCEngine.showToast("Form fields reset to blank");
+      });
+
+      sexSelect.addEventListener("change", updateAllHints);
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        formAlert.classList.add("hidden");
+        const patient = {
+          name: document.getElementById("patient-name").value.trim(),
+          age: document.getElementById("patient-age").value.trim(),
+          sex: sexSelect.value,
+          sampleId: document.getElementById("sample-id").value.trim() || "N/A",
+          date: testDateInput.value || new Date().toISOString().slice(0, 10),
+          doctor: document.getElementById("ref-doctor").value.trim() || "Self-Review"
+        };
+
+        if (!patient.name) {
+          formAlert.textContent = "Please enter Patient Full Name.";
+          formAlert.classList.remove("hidden");
+          document.getElementById("patient-name").focus();
+          return;
+        }
+
+        if (!patient.age || isNaN(parseFloat(patient.age))) {
+          formAlert.textContent = "Please enter a valid Patient Age.";
+          formAlert.classList.remove("hidden");
+          document.getElementById("patient-age").focus();
+          return;
+        }
+
+        const values = {};
+        for (const param of CBC_PARAMETERS) {
+          const inputEl = document.getElementById(`param-${param.id}`);
+          const raw = inputEl.value;
+          const val = parseFloat(raw);
+          if (raw === "" || Number.isNaN(val) || val < 0) {
+            formAlert.textContent = `Enter a valid non-negative number for ${param.name}.`;
+            formAlert.classList.remove("hidden");
+            inputEl.focus();
+            inputEl.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
+          values[param.id] = val;
+        }
+
+        CBCEngine.saveState(patient, values, activePreset);
+        window.location.href = "analysis.html";
+      });
+
+      renderInputs();
+      const saved = CBCEngine.loadStateOrDefault();
+      populateForm(saved.patient, saved.values, saved.presetKey);
+    })();
+  </script>
+</body>
+</html>

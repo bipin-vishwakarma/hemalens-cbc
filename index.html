@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HemaLens — Complete Blood Count (CBC) Analysis System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="HemaLens Home">
+        <div class="brand-mark" aria-hidden="true">H</div>
+        <span class="brand-name">HemaLens</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link active" aria-current="page">Home</a>
+        <a href="enter.html" class="nav-link">Enter Report</a>
+        <a href="analysis.html" class="nav-link">Analysis &amp; Charts</a>
+        <a href="report.html" class="nav-link">Print Report</a>
+        <a href="reference.html" class="nav-link">Reference Guide</a>
+      </nav>
+
+      <a href="enter.html" class="btn btn-primary btn-sm nav-cta">Analyze Report</a>
+    </div>
+  </header>
+
+  <main class="container" id="main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div>
+        <span class="hero-eyebrow reveal"><span class="live-dot" aria-hidden="true"></span>Biomedical Engineering // CBC Intelligence</span>
+        <h1 class="reveal reveal-d1">Blood reports, <em>clearly</em> interpreted.</h1>
+        <p class="hero-desc reveal reveal-d2">
+          Compare 15 Complete Blood Count parameters against demographic reference ranges, visualize abnormalities, and generate a clean patient report in seconds.
+        </p>
+        <div class="hero-actions reveal reveal-d3">
+          <a href="enter.html" class="btn btn-primary btn-lg">Enter Blood Report</a>
+          <button type="button" id="btn-try-sample" class="btn btn-secondary btn-lg">Open Live Analysis</button>
+        </div>
+        <div class="hero-note reveal reveal-d3">
+          <span>100% client-side</span>
+          <span class="hero-note-dot"></span>
+          <span>Zero-cost HTML/CSS/JS</span>
+          <span class="hero-note-dot"></span>
+          <span>Male, Female &amp; Pediatric ranges</span>
+        </div>
+
+        <!-- Quick Stats Strip -->
+        <div class="stats-strip reveal reveal-d3">
+          <div class="stat-pill">
+            <strong>15</strong> Parameters Evaluated
+          </div>
+          <div class="stat-pill">
+            <strong>3</strong> Reference Groups
+          </div>
+          <div class="stat-pill">
+            <strong>4</strong> Validated Clinical Presets
+          </div>
+        </div>
+      </div>
+
+      <!-- Illuminated Multi-Case Preview Stage -->
+      <div class="stage-wrap">
+        <div class="morph-frame" aria-label="Interactive CBC Preview">
+          <div class="preview-top">
+            <div>
+              <strong id="prev-name">Priya Nair</strong>
+              <div class="muted" id="prev-meta">22 yrs &bull; Adult Female</div>
+            </div>
+            <span id="prev-id">BME-2026-1087</span>
+          </div>
+
+          <div class="preview-rows" id="prev-rows"></div>
+
+          <div class="preview-footer">
+            <span>Synthesis: <strong id="prev-synth">Microcytic Hypochromic Anemia</strong></span>
+            <a href="analysis.html" id="prev-open-link" style="color: var(--accent); font-weight: 700; text-decoration: none;">Inspect &rarr;</a>
+          </div>
+        </div>
+
+        <div class="scene-pills" role="toolbar" aria-label="Select Clinical Case Preview">
+          <button type="button" class="scene-pill" data-scene="normal">Normal Adult</button>
+          <button type="button" class="scene-pill active" data-scene="anemia">Microcytic Anemia</button>
+          <button type="button" class="scene-pill" data-scene="infection">Bacterial Infection</button>
+          <button type="button" class="scene-pill" data-scene="thrombocytopenia">Thrombocytopenia</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="band-wrap reveal">
+      <div class="section-header">
+        <h2>Four steps from lab numbers to clarity</h2>
+        <p>Built for Biomedical Engineering analysis, visualization, and instant reporting.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3>Patient &amp; Lab Entry</h3>
+          <p>Enter demographics and 15 CBC parameters across RBC, WBC differential, and Platelet panels.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>Range Comparison</h3>
+          <p>Evaluates every value against Male, Female, or Pediatric intervals and critical thresholds.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>Visual Charts &amp; Synthesis</h3>
+          <p>Normalized range profile, WBC differential donut, and cross-parameter pattern detection.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <h3>Printable Patient Report</h3>
+          <p>One-click A4 PDF-ready lab report and structured JSON export for documentation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Panel Coverage -->
+    <section class="band-wrap reveal">
+      <div class="section-header">
+        <h2>Complete 15-Parameter Hematology Coverage</h2>
+        <p>Every major Complete Blood Count index evaluated with sex- and age-specific thresholds.</p>
+      </div>
+      <div class="panels-overview">
+        <div class="panel-overview-card">
+          <h3>Red Blood Cell (RBC) Panel</h3>
+          <p>Evaluates oxygen-carrying capacity, red cell size, and hemoglobin concentration to detect anemia patterns.</p>
+          <div class="tag-list">
+            <span class="param-tag">Hb</span>
+            <span class="param-tag">RBC</span>
+            <span class="param-tag">HCT</span>
+            <span class="param-tag">MCV</span>
+            <span class="param-tag">MCH</span>
+            <span class="param-tag">MCHC</span>
+            <span class="param-tag">RDW</span>
+          </div>
+        </div>
+
+        <div class="panel-overview-card">
+          <h3>WBC &amp; Differential Panel</h3>
+          <p>Tracks total leukocyte count and 5-part differential percentages with automatic 100% sum validation.</p>
+          <div class="tag-list">
+            <span class="param-tag">WBC</span>
+            <span class="param-tag">Neutrophils</span>
+            <span class="param-tag">Lymphocytes</span>
+            <span class="param-tag">Monocytes</span>
+            <span class="param-tag">Eosinophils</span>
+            <span class="param-tag">Basophils</span>
+          </div>
+        </div>
+
+        <div class="panel-overview-card">
+          <h3>Platelet (Hemostasis) Panel</h3>
+          <p>Monitors circulating platelet count and mean platelet volume with critical-low bleeding risk alerts.</p>
+          <div class="tag-list">
+            <span class="param-tag">PLT</span>
+            <span class="param-tag">MPV</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sample Clinical Cases -->
+    <section class="band-wrap reveal">
+      <div class="section-header">
+        <h2>Sample Clinical Profiles</h2>
+        <p>Launch any pre-configured hematology case directly into the analysis dashboard.</p>
+      </div>
+      <div class="cases-grid">
+        <div class="case-card">
+          <div>
+            <span class="status-badge status-normal">✓ All Normal</span>
+            <h3>Normal Healthy Adult</h3>
+            <p>All 15 red cell, white cell, and platelet values within standard reference intervals.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" data-launch="normal">Open Analysis &rarr;</button>
+        </div>
+
+        <div class="case-card">
+          <div>
+            <span class="status-badge status-low">↓ Anemia Profile</span>
+            <h3>Microcytic Anemia</h3>
+            <p>Low Hemoglobin (9.2 g/dL), low MCV (71.4 fL), low MCH, and elevated RDW.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" data-launch="anemia">Open Analysis &rarr;</button>
+        </div>
+
+        <div class="case-card">
+          <div>
+            <span class="status-badge status-high">↑ Leukocytosis</span>
+            <h3>Bacterial Infection</h3>
+            <p>Elevated Total WBC (16.4 ×10³/µL) paired with Neutrophilia (81%).</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" data-launch="infection">Open Analysis &rarr;</button>
+        </div>
+
+        <div class="case-card">
+          <div>
+            <span class="status-badge status-critical-low">⚠ Critical Alert</span>
+            <h3>Thrombocytopenia</h3>
+            <p>Critically low Platelets (44 ×10³/µL) with mild Leukopenia and elevated MPV.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" data-launch="thrombocytopenia">Open Analysis &rarr;</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong style="color: var(--chart); font-family: var(--serif); font-style: italic;">HemaLens</strong> &mdash; Biomedical Engineering CBC Analysis System</div>
+    <div class="footer-links">
+      <a href="enter.html">Enter Report</a>
+      <a href="analysis.html">Analysis &amp; Charts</a>
+      <a href="report.html">Print Report</a>
+      <a href="reference.html">Reference Guide</a>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="engine.js"></script>
+  <script>
+    (function () {
+      const sceneBtns = document.querySelectorAll("[data-scene]");
+      const prevRows = document.getElementById("prev-rows");
+      let activeKey = "anemia";
+
+      function renderScene(key) {
+        const preset = DEMO_PRESETS[key];
+        if (!preset) return;
+        activeKey = key;
+
+        sceneBtns.forEach((b) => b.classList.toggle("active", b.dataset.scene === key));
+        const analysis = CBCEngine.analyzePayload(preset.patient, preset.values, key);
+
+        document.getElementById("prev-name").textContent = analysis.patient.name;
+        document.getElementById("prev-meta").textContent = `${analysis.patient.age} yrs • ${analysis.patient.sexLabel}`;
+        document.getElementById("prev-id").textContent = analysis.patient.sampleId;
+
+        prevRows.classList.remove("swapping");
+        void prevRows.offsetWidth;
+        prevRows.classList.add("swapping");
+
+        const keyIds = ["hb", "wbc", "plt"];
+        prevRows.innerHTML = keyIds.map((id) => {
+          const r = analysis.resultsMap[id];
+          const pct = Math.max(8, Math.min(96, Math.round((r.normPos + 0.35) / 1.7 * 100)));
+          let fill = "var(--green)";
+          if (r.status === "low") fill = "var(--blue)";
+          if (r.status === "high") fill = "var(--amber)";
+          if (r.status.startsWith("critical")) fill = "var(--red)";
+
+          return `
+            <div class="preview-row">
+              <div class="preview-row-head">
+                <strong>${r.name}</strong>
+                <span class="status-badge status-${r.status}">${r.statusIcon} ${r.observed} ${r.unit} &bull; ${r.statusLabel}</span>
+              </div>
+              <div class="preview-bar">
+                <div class="preview-fill" style="width: ${pct}%; background: ${fill};"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const mainInsight = analysis.synthesis[0];
+        document.getElementById("prev-synth").textContent = mainInsight ? mainInsight.title : "Normal Profile";
+        CBCEngine.saveState(preset.patient, preset.values, key);
+      }
+
+      function launchCase(key) {
+        const preset = DEMO_PRESETS[key];
+        if (!preset) return;
+        CBCEngine.saveState(preset.patient, preset.values, key);
+        window.location.href = "analysis.html";
+      }
+
+      sceneBtns.forEach((btn) => {
+        btn.addEventListener("click", () => renderScene(btn.dataset.scene));
+      });
+
+      document.getElementById("btn-try-sample").addEventListener("click", () => launchCase(activeKey));
+      document.querySelectorAll("[data-launch]").forEach((btn) => {
+        btn.addEventListener("click", () => launchCase(btn.dataset.launch));
+      });
+
+      renderScene("anemia");
+    })();
+  </script>
+</body>
+</html>
