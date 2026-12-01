@@ -3,7 +3,7 @@
  * Used across index.html, enter.html, analysis.html, report.html, and reference.html
  */
 
-const CBC_STORAGE_KEY = "hemalab_cbc_state_v1";
+const CBC_STORAGE_KEY = "hemolens_cbc_state_v1";
 
 const CBCEngine = (function () {
   "use strict";
@@ -17,10 +17,10 @@ const CBCEngine = (function () {
   }
 
   function showToast(message) {
-    let container = document.getElementById("hema-toast-container");
+    let container = document.getElementById("hemo-toast-container");
     if (!container) {
       container = document.createElement("div");
-      container.id = "hema-toast-container";
+      container.id = "hemo-toast-container";
       container.className = "toast-container";
       document.body.appendChild(container);
     }
@@ -363,7 +363,7 @@ const CBCEngine = (function () {
   function generateTextSummary(analysis) {
     const lines = [
       "===========================================================",
-      "HEMALENS — COMPLETE BLOOD COUNT (CBC) ANALYSIS REPORT",
+      "HEMOLENS — COMPLETE BLOOD COUNT (CBC) ANALYSIS REPORT",
       "===========================================================",
       `Patient Name:     ${analysis.patient.name}`,
       `Age / Demographic: ${analysis.patient.age} yrs (${analysis.patient.sexLabel})`,
@@ -391,13 +391,13 @@ const CBCEngine = (function () {
       );
     });
     lines.push("===========================================================");
-    lines.push("Department of Biomedical Engineering • HemaLens CBC Analysis");
+    lines.push("Department of Biomedical Engineering • HemoLens CBC Analysis");
     return lines.join("\n");
   }
 
   function exportReportJson(analysis) {
     const payload = {
-      system: "HemaLens CBC Analysis & Interpretation System",
+      system: "HemoLens CBC Analysis & Interpretation System",
       generatedAt: analysis.generatedAt,
       patient: analysis.patient,
       summaryCounts: analysis.counts,

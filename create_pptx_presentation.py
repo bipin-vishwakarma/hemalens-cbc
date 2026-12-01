@@ -1,6 +1,6 @@
 """
 Generates a modern, professional 16:9 widescreen PowerPoint presentation (.pptx)
-for the B.Tech Biomedical Engineering Capstone Project: HemaLens CBC Analysis System.
+for the B.Tech Biomedical Engineering Capstone Project: HemoLens CBC Analysis System.
 """
 
 import sys
@@ -88,7 +88,7 @@ def create_presentation():
     p.space_after = Pt(8)
 
     p = tf1.add_paragraph()
-    p.text = "HemaLens — 100% Client-Side Biomedical Decision-Support & Educational Tool"
+    p.text = "HemoLens — 100% Client-Side Biomedical Decision-Support & Educational Tool"
     p.font.size = Pt(14)
     p.font.italic = True
     p.font.color.rgb = ACCENT
@@ -100,7 +100,7 @@ def create_presentation():
     p.font.color.rgb = MUTED
 
     p = tf1.add_paragraph()
-    p.text = "Live Deployment: http://text2handwriting.me/hemalens-cbc/ • Tech: HTML5 / CSS3 / ES6+ / Native SVG"
+    p.text = "Live Deployment: https://hemolens-cbc.vercel.app • Tech: HTML5 / CSS3 / ES6+ / Native SVG"
     p.font.size = Pt(10)
     p.font.name = "Consolas"
     p.font.color.rgb = GREEN
@@ -593,10 +593,10 @@ def create_presentation():
     p.font.color.rgb = GREEN
 
     d_items = [
-        "Live Production URL: http://text2handwriting.me/hemalens-cbc/",
-        "Alternate URL: https://bipin-vishwakarma.github.io/hemalens-cbc/",
+        "Live Production URL (Vercel): https://hemolens-cbc.vercel.app",
         "GitHub Repository: https://github.com/bipin-vishwakarma/hemalens-cbc",
-        "1-Click Vercel Import: https://vercel.com/new/import?s=https://github.com/bipin-vishwakarma/hemalens-cbc",
+        "Auto-Deploy CI/CD: Pushing to master triggers instant Vercel Production builds.",
+        "Clean URLs & Edge Caching: Configured via vercel.json and .vercelignore.",
         "Zero Hosting Costs: Static edge hosting ensures permanent $0 infrastructure expenditure."
     ]
     for item in d_items:
@@ -692,7 +692,7 @@ def create_presentation():
         p.font.color.rgb = PRIMARY
         p.space_before = Pt(8)
 
-    out_file = "HEMALENS_CBC_FINAL_PRESENTATION.pptx"
+    out_file = "HEMOLENS_CBC_FINAL_PRESENTATION.pptx"
     prs.save(out_file)
     print(f"Successfully generated {out_file}")
 

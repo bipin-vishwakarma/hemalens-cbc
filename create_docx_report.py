@@ -1,6 +1,6 @@
 """
 Generates a comprehensive, professional B.Tech Biomedical Engineering Capstone
-Technical Report (.docx) for HemaLens CBC Analysis System.
+Technical Report (.docx) for HemoLens CBC Analysis System.
 """
 
 import docx
@@ -57,7 +57,7 @@ def create_report():
     p_app = doc.add_paragraph()
     p_app.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_app.paragraph_format.space_after = Pt(40)
-    r_app = p_app.add_run("Project Code Name: HemaLens CBC Intelligence Engine")
+    r_app = p_app.add_run("Project Code Name: HemoLens CBC Intelligence Engine")
     r_app.font.name = "Georgia"
     r_app.font.italic = True
     r_app.font.size = Pt(13)
@@ -106,7 +106,7 @@ def create_report():
     p.paragraph_format.space_after = Pt(10)
 
     p = doc.add_paragraph(
-        "This project develops HemaLens, a zero-cost, 100% client-side web application designed to automate CBC report analysis. "
+        "This project develops HemoLens, a zero-cost, 100% client-side web application designed to automate CBC report analysis. "
         "The system evaluates 15 Complete Blood Count parameters across Red Blood Cell (RBC), White Blood Cell (WBC) differential, "
         "and Platelet panels against demographic intervals (Adult Male, Adult Female, and Pediatric). "
         "The application features a Normalized Reference-Range bullet chart that maps all parameters onto a unified 0.0–1.0 physiological scale, "
@@ -120,9 +120,8 @@ def create_report():
     box_p.paragraph_format.space_before = Pt(8)
     box_p.paragraph_format.space_after = Pt(16)
     box_run = box_p.add_run("Key Deliverables & Deployment Status:\n"
-                            "• Live Web Application URL: http://text2handwriting.me/hemalens-cbc/\n"
+                            "• Live Production URL (Vercel): https://hemolens-cbc.vercel.app\n"
                             "• GitHub Repository: https://github.com/bipin-vishwakarma/hemalens-cbc\n"
-                            "• 1-Click Vercel Deployment: https://vercel.com/new/import?s=https://github.com/bipin-vishwakarma/hemalens-cbc\n"
                             "• Zero-Cost Stack: Pure HTML5, CSS3, Vanilla ES6+, Native SVG (Zero Server Overhead)")
     box_run.font.name = "Consolas"
     box_run.font.size = Pt(9.5)
@@ -157,7 +156,7 @@ def create_report():
     # ==================== CHAPTER 2: HEMATOLOGICAL PARAMETERS ====================
     doc.add_heading("2. Hematological Coverage & Reference Intervals", level=1)
     doc.add_paragraph(
-        "HemaLens comprehensively assesses 15 standard Complete Blood Count parameters grouped into three physiological panels. "
+        "HemoLens comprehensively assesses 15 standard Complete Blood Count parameters grouped into three physiological panels. "
         "Table 2.1 summarizes each index, measurement units, biological role, and demographic ranges."
     )
 
@@ -214,7 +213,7 @@ def create_report():
     doc.add_paragraph(
         "A major challenge in visualizing complete blood reports is dimensional disparity: Hemoglobin is measured in g/dL (12–17), "
         "MCV in femtoliters (80–100), Platelets in thousands per microliter (150–450), and Differential in percentages (0–100). "
-        "To plot all parameters concurrently without skewing axes, HemaLens applies a non-dimensional mapping equation:"
+        "To plot all parameters concurrently without skewing axes, HemoLens applies a non-dimensional mapping equation:"
     )
 
     p_eq1 = doc.add_paragraph()
@@ -293,7 +292,7 @@ def create_report():
 
     doc.add_heading("4.2 State Management & Client-Side Persistence", level=2)
     doc.add_paragraph(
-        "To maintain zero server dependency, HemaLens uses the browser's localStorage API (key: 'hemalab_cbc_state_v1'). "
+        "To maintain zero server dependency, HemoLens uses the browser's localStorage API (key: 'hemolens_cbc_state_v1'). "
         "When a user modifies specimen parameters on enter.html or selects a clinical preset, the payload is persisted. "
         "Upon navigating to analysis.html or report.html, the shared evaluation engine seamlessly loads the state, "
         "executing all statistical analyses, classifications, and chart SVG calculations in real-time."
@@ -343,15 +342,14 @@ def create_report():
     # ==================== CHAPTER 6: DEPLOYMENT & HOSTING ====================
     doc.add_heading("6. Deployment, Hosting & Zero-Cost Architecture", level=1)
     doc.add_paragraph(
-        "HemaLens achieves 100% free, production-grade cloud deployment utilizing static web hosting architectures. "
-        "The project has been deployed to GitHub Pages and configured with vercel.json for direct 1-click Vercel hosting:"
+        "HemoLens achieves 100% free, production-grade cloud deployment utilizing static web edge hosting architectures. "
+        "The project is permanently hosted on Vercel Production with automatic GitHub continuous deployment:"
     )
 
     dep_bullets = [
-        "Live Production Link (GitHub Pages): http://text2handwriting.me/hemalens-cbc/ (or https://bipin-vishwakarma.github.io/hemalens-cbc/)",
+        "Live Production URL (Vercel): https://hemolens-cbc.vercel.app (clean URLs enabled)",
         "Open-Source GitHub Repository: https://github.com/bipin-vishwakarma/hemalens-cbc",
-        "1-Click Vercel Import Link: https://vercel.com/new/import?s=https://github.com/bipin-vishwakarma/hemalens-cbc",
-        "Vercel Clean URL Configuration: Managed via vercel.json for routing and asset compression.",
+        "Vercel Clean URL Configuration: Managed via vercel.json and .vercelignore for fast edge distribution.",
         "Zero API / Server Costs: Because all computation, SVG generation, and state persistence execute in client JavaScript, server operating cost is precisely $0.00."
     ]
     for b in dep_bullets:
@@ -363,7 +361,7 @@ def create_report():
     
     doc.add_heading("7.1 Summary of Deliverables", level=2)
     doc.add_paragraph(
-        "The HemaLens Complete Blood Count Analysis System successfully demonstrates how modern, zero-cost web engineering "
+        "The HemoLens Complete Blood Count Analysis System successfully demonstrates how modern, zero-cost web engineering "
         "can bridge the gap between raw medical laboratory telemetry and clinical comprehensibility. "
         "By pairing rigorous Wintrobe indices and demographic intervals with modern visual charts and multi-parameter rule heuristics, "
         "the application delivers an exceptional academic and decision-support tool for biomedical engineering education."
@@ -379,7 +377,7 @@ def create_report():
         doc.add_paragraph(item, style="List Bullet")
 
     # Save document
-    filename = "HEMALENS_CBC_TECHNICAL_REPORT.docx"
+    filename = "HEMOLENS_CBC_TECHNICAL_REPORT.docx"
     doc.save(filename)
     print(f"Successfully generated {filename}")
 
